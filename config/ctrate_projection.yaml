@@ -1,0 +1,61 @@
+# Configuration for the CT-RATE projection pipeline.
+# This file is consumed by scripts/project_ctrate.py via --config.
+# View angles are expressed in radians.
+
+projector:
+  # Projector type: 'fast' (uses DiffDRR on GPU)
+  type: 'fast'
+  
+  # Device selection: 'auto', 'cuda', 'cpu'
+  device: 'auto'
+  
+  # Projection pixel spacing in mm (smaller = higher resolution, slower)
+  spacing: 0.5
+  
+  # Output image dimensions
+  height: 896
+  width: 896
+  
+  # Output width; if null, DiffDRR uses the height value.
+  # width: null
+
+preprocessing:
+  # Optional clipping range applied before output normalization.
+  clip_values: [-1024, 3071]  # [min_HU, max_HU]
+  
+  # Output normalization method.
+  normalize_method: 'uint8'  # 'uint8' or 'minmax'
+
+# Optional per-view Euler angles in radians.
+# If omitted, the projector falls back to its built-in standard views.
+views:
+  PA:
+    # Standard PA view in radians.
+    alpha: 0.0
+    beta: 0.0
+    gamma: 0.0
+    
+  LR:
+    # Standard LR view in radians.
+    alpha: 1.5708  # pi/2 radians = 90 degrees
+    beta: 0.0
+    gamma: 0.0
+
+# Output settings
+output:
+  # Save individual mask projections alongside the CT projection.
+  save_mask_projections: true
+  
+  # Output image format used for both CT and mask projections.
+  image_format: 'png'  # 'png' or 'jpg'
+  
+  # JPEG quality (if using jpg format)
+  jpeg_quality: 95
+
+# Logging configuration
+logging:
+  # Console and optional file log verbosity.
+  level: 'INFO'  # 'DEBUG', 'INFO', 'WARNING', 'ERROR'
+
+  # When true, write projection.log in the chosen output directory.
+  save_logs: true

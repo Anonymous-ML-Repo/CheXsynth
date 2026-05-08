@@ -1,0 +1,21 @@
+# Core scientific computing
+numpy>=1.20.0
+scipy>=1.7.0
+pillow>=8.0.0
+matplotlib>=3.3.0
+
+# Medical imaging
+nibabel>=3.2.0
+SimpleITK>=2.1.0
+
+# Deep learning and segmentation
+torch>=1.9.0
+torchvision>=0.10.0
+totalsegmentator>=2.0.0
+
+# Fast projection
+diffdrr>=0.6.0
+
+# Configuration and utilities
+pyyaml>=5.4.0
+tqdm>=4.62.0
